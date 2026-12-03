@@ -3031,6 +3031,65 @@ footer {
 footer p { font-size: .8rem; color: var(--gray); }
 footer a  { color: var(--orange); text-decoration: none; }
 
+/* ── COOKIE CONSENT ───────────────────────── */
+.cookie-consent {
+  position: fixed;
+  z-index: 110;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  width: min(460px, calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right))));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(16px, 4vw, 22px);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+  background: var(--navy2);
+  color: var(--light);
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+}
+.cookie-consent h2 { margin-bottom: 6px; color: #fff; font-size: 1.1rem; }
+.cookie-consent p { font-size: .875rem; line-height: 1.55; }
+.cookie-consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.cookie-consent-actions button {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #59677e;
+  border-radius: 8px;
+  background: var(--navy3);
+  color: #fff;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cookie-consent-actions button:hover { background: var(--navy); }
+.cookie-consent-actions button[data-cookie-choice="granted"] {
+  border-color: #ffe0c9;
+  background: #ffe0c9;
+  color: var(--navy);
+}
+.cookie-consent-actions button[data-cookie-choice="granted"]:hover { background: #fff0e4; }
+.cookie-settings {
+  position: fixed;
+  z-index: 90;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: var(--navy2);
+  color: var(--orange2);
+  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  cursor: pointer;
+}
+.cookie-settings[hidden] { display: none; }
+.cookie-settings:hover { border-color: var(--orange2); }
+.cookie-settings svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+
 /* ── TO TOP ───────────────────────────────── */
 .to-top {
   position: fixed;

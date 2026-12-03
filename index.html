@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <script src="assets/gtm-init.js"></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WNPRF7"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1628" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -36,6 +35,24 @@
   <link rel="preload" as="image" href="assets/hero-rocket.avif" type="image/avif" fetchpriority="high" />
 </head>
 <body>
+
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+  <h2 id="cookie-consent-title" tabindex="-1">Ta strona używa plików cookie</h2>
+  <p>Niezbędne pliki cookie pomagają stronie działać prawidłowo. Za Twoją zgodą używamy też opcjonalnych plików cookie do analizy ruchu i pomiaru skuteczności reklam. Możesz zmienić wybór w każdej chwili za pomocą ikony w lewym dolnym rogu.</p>
+  <div class="cookie-consent-actions">
+    <button type="button" data-cookie-choice="granted">Akceptuję</button>
+    <button type="button" data-cookie-choice="denied">Nie akceptuję</button>
+  </div>
+</aside>
+
+<button class="cookie-settings" type="button" aria-label="Ustawienia plików cookie" aria-controls="cookie-consent" aria-expanded="false" hidden>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+    <path d="M21 12a5 5 0 0 1-7-7 9 9 0 1 0 7 7Z" />
+    <circle cx="8.5" cy="10" r=".75" />
+    <circle cx="8.5" cy="16" r=".75" />
+    <circle cx="14" cy="14" r=".75" />
+  </svg>
+</button>
 
 <!-- ── NAV ────────────────────────────────────── -->
 <nav>

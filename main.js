@@ -407,6 +407,45 @@ const initAnchorScroll = () => {
   });
 };
 
+const initCookieConsent = () => {
+  const panel = document.getElementById('cookie-consent');
+  const settings = document.querySelector('.cookie-settings');
+  const consent = window.textilimpexConsent;
+  if (!panel || !settings || !consent) return;
+
+  let openedFromSettings = false;
+  const setPanelOpen = (open) => {
+    panel.hidden = !open;
+    settings.hidden = open;
+    settings.setAttribute('aria-expanded', String(open));
+  };
+
+  setPanelOpen(consent.getChoice() === null);
+
+  settings.addEventListener('click', () => {
+    openedFromSettings = true;
+    setPanelOpen(true);
+    panel.querySelector('h2').focus({ preventScroll: true });
+  });
+
+  panel.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      consent.setChoice(button.dataset.cookieChoice);
+      setPanelOpen(false);
+      settings.focus({ preventScroll: true });
+      openedFromSettings = false;
+    });
+  });
+
+  panel.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !openedFromSettings) return;
+    setPanelOpen(false);
+    settings.focus({ preventScroll: true });
+    openedFromSettings = false;
+  });
+};
+
+initCookieConsent();
 initLocalRegistration();
 initAccordion();
 initSchedule();

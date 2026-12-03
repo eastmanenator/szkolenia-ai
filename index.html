@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
+  <script src="assets/gtm-init.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WNPRF7"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1628" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -54,12 +56,16 @@
 <div class="scroll-progress" aria-hidden="true"></div>
 
 <!-- ── HERO ───────────────────────────────────── -->
-<section class="hero" id="hero">
+<section class="hero" id="hero" aria-labelledby="hero-title">
   <div class="container-xxl hero-inner">
     <div class="hero-content">
-      <div class="hero-badge">Akademia AI · Łódź 2026</div>
-      <h1>Zostań liderem<br><span class="accent">AI</span> w swojej<br>organizacji</h1>
-      <p class="hero-sub">64-godzinny program szkoleniowy z warsztatem, który przygotowuje Cię do roli osoby wprowadzającej innowacyjne rozwiązania oparte o sztuczną inteligencję. Od zaawansowanego promptowania przez automatyzację procesów – aż po zarządzanie bezpieczeństwem i etyką AI.</p>
+      <p class="hero-badge">Akademia AI · Łódź 2026</p>
+      <h1 id="hero-title">Zostań liderem <span class="accent">AI</span> w&nbsp;swojej organizacji</h1>
+      <p class="hero-sub">64-godzinny program szkoleniowy z warsztatem, który przygotowuje Cię do roli osoby wprowadzającej innowacyjne rozwiązania oparte o sztuczną inteligencję.</p>
+      <div class="hero-actions">
+        <a href="#rejestracja" class="btn-primary">Sprawdź dofinansowanie</a>
+        <a href="#program" class="btn-ghost">Zobacz program</a>
+      </div>
       <div class="hero-stats">
         <div>
           <span class="hero-stat-num" data-count="64" data-suffix="">64</span>
@@ -78,28 +84,35 @@
           <span class="hero-stat-label">Od osoby</span>
         </div>
       </div>
-      <div class="hero-actions">
-        <a href="#rejestracja" class="btn-primary">Sprawdź czy otrzymasz dofinansowanie</a>
-        <a href="#program" class="btn-ghost">Zobacz program</a>
-      </div>
     </div>
 
-    <div class="hero-image-wrap hero-image-wrap--no-photo">
-      <picture class="hero-rocket">
+    <div class="hero-collage">
+      <picture class="hero-tile hero-tile--rocket">
         <source srcset="assets/hero-rocket.avif" type="image/avif">
         <source srcset="assets/hero-rocket.webp" type="image/webp">
         <img src="assets/hero-rocket.png" alt="Stylizowana ilustracja żaglowca napędzanego rakietami – symbol przyspieszenia rozwoju dzięki AI" width="900" height="877" fetchpriority="high" decoding="async">
       </picture>
-      <div class="hero-subsidy-badge">
-        <span class="num">93%</span>
-        <span class="label">Dofinansowania</span>
-      </div>
-      <div class="hero-float-badge">
-        <span class="num">64</span>
-        <span class="label">Godzin<br>zegarowych</span>
-      </div>
+      <picture class="hero-tile hero-tile--trainer">
+        <source srcset="assets/szymon.avif" type="image/avif">
+        <source srcset="assets/szymon.webp" type="image/webp">
+        <img src="assets/szymon.jpg" alt="Szymon Kapturkiewicz, prowadzący szkolenie" width="900" height="900" decoding="async">
+      </picture>
+      <picture class="hero-tile hero-tile--venue">
+        <source srcset="assets/trainer-background-wide.avif" type="image/avif">
+        <source srcset="assets/trainer-background-wide.webp" type="image/webp">
+        <img src="assets/trainer-background-wide.jpg" alt="Panorama Łodzi z biurowcem Textilimpex, w którym odbywa się szkolenie" width="1825" height="862" decoding="async">
+      </picture>
+      <span class="hero-shape hero-shape--circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 8v10H8"/></svg>
+      </span>
+      <span class="hero-shape hero-shape--pill" aria-hidden="true">
+        <svg viewBox="0 0 76 28"><circle cx="14" cy="14" r="12"/><circle cx="30" cy="14" r="12"/><circle cx="46" cy="14" r="12"/><circle cx="62" cy="14" r="12"/></svg>
+      </span>
+      <span class="hero-shape hero-shape--dot-a" aria-hidden="true"></span>
+      <span class="hero-shape hero-shape--dot-b" aria-hidden="true"></span>
+      <svg class="hero-shape hero-shape--spark-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+      <svg class="hero-shape hero-shape--spark-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
     </div>
-
   </div>
 </section>
 

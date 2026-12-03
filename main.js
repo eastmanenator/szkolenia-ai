@@ -261,6 +261,40 @@ const initCounters = () => {
   });
 };
 
+const initHeroScroll = () => {
+  const hero = document.querySelector('.hero');
+  const collage = hero?.querySelector('.hero-collage');
+  if (!collage) return;
+
+  const canAnimate = window.matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+
+  const clamp = value => Math.min(Math.max(value, 0), 1);
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (!canAnimate.matches) return;
+    const vh = window.innerHeight;
+    if (hero.getBoundingClientRect().bottom < 0) return;
+
+    const collageRect = collage.getBoundingClientRect();
+    const collageCenter = collageRect.top + collageRect.height / 2;
+
+    collage.style.setProperty('--hero-k', clamp((vh * 0.5 - collageCenter) / (vh * 0.85)).toFixed(4));
+  };
+
+  const requestUpdate = () => {
+    if (ticking || !canAnimate.matches) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  document.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  canAnimate.addEventListener('change', requestUpdate);
+  update();
+};
+
 const initScrollUi = () => {
   const nav = document.querySelector('nav');
   const progress = document.querySelector('.scroll-progress');
@@ -376,5 +410,6 @@ initSchedule();
 initEmbeddedVersionRefresh();
 initReveal();
 initCounters();
+initHeroScroll();
 initScrollUi();
 initAnchorScroll();

@@ -32,8 +32,8 @@ Obecna oferta obejmuje:
 - wkład własny 960 zł dla firmy/pracownika przy dofinansowaniu 85%,
 - dofinansowanie do 93% dla osoby fizycznej i 85% dla firmy/pracownika,
 - Łódź, Textilimpex Sp. z o.o., ul. Traugutta 25,
-- dwie edycje weekendowe ze startem 24 października i 19 grudnia 2026,
-- pełny terminarz II edycji zostanie opublikowany wkrótce,
+- hybrydową edycję weekendową od 9 do 31 stycznia 2027, z rekrutacją do 8 stycznia,
+- zajęcia stacjonarne 9–10 i 30–31 stycznia oraz zajęcia online na żywo 16–17 i 23–24 stycznia,
 - prowadzącego Szymona Kapturkiewicza.
 
 Daty startu edycji są zdublowane celowo: kafelki i karta „Najbliższy start” są

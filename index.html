@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
+  <script src="assets/gtm-init.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WNPRF7"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1628" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -54,12 +56,15 @@
 <div class="scroll-progress" aria-hidden="true"></div>
 
 <!-- ── HERO ───────────────────────────────────── -->
-<section class="hero" id="hero">
+<section class="hero" id="hero" aria-labelledby="hero-title">
   <div class="container-xxl hero-inner">
     <div class="hero-content">
-      <div class="hero-badge">Akademia AI · Łódź 2026</div>
-      <h1>Zostań liderem<br><span class="accent">AI</span> w swojej<br>organizacji</h1>
-      <p class="hero-sub">64-godzinny program szkoleniowy z warsztatem, który przygotowuje Cię do roli osoby wprowadzającej innowacyjne rozwiązania oparte o sztuczną inteligencję. Od zaawansowanego promptowania przez automatyzację procesów – aż po zarządzanie bezpieczeństwem i etyką AI.</p>
+      <h1 id="hero-title">Zostań liderem <span class="accent">AI</span> w&nbsp;swojej organizacji</h1>
+      <p class="hero-sub">64-godzinny program szkoleniowy z warsztatem, który przygotowuje Cię do roli osoby wprowadzającej innowacyjne rozwiązania oparte o sztuczną inteligencję.</p>
+      <div class="hero-actions">
+        <a href="#rejestracja" class="btn-primary">Sprawdź dofinansowanie</a>
+        <a href="#program" class="btn-ghost">Zobacz program</a>
+      </div>
       <div class="hero-stats">
         <div>
           <span class="hero-stat-num" data-count="64" data-suffix="">64</span>
@@ -78,28 +83,40 @@
           <span class="hero-stat-label">Od osoby</span>
         </div>
       </div>
-      <div class="hero-actions">
-        <a href="#rejestracja" class="btn-primary">Sprawdź czy otrzymasz dofinansowanie</a>
-        <a href="#program" class="btn-ghost">Zobacz program</a>
-      </div>
     </div>
 
-    <div class="hero-image-wrap hero-image-wrap--no-photo">
-      <picture class="hero-rocket">
+    <div class="hero-collage">
+      <picture class="hero-tile hero-tile--rocket">
         <source srcset="assets/hero-rocket.avif" type="image/avif">
         <source srcset="assets/hero-rocket.webp" type="image/webp">
         <img src="assets/hero-rocket.png" alt="Stylizowana ilustracja żaglowca napędzanego rakietami – symbol przyspieszenia rozwoju dzięki AI" width="900" height="877" fetchpriority="high" decoding="async">
       </picture>
-      <div class="hero-subsidy-badge">
-        <span class="num">93%</span>
-        <span class="label">Dofinansowania</span>
-      </div>
-      <div class="hero-float-badge">
-        <span class="num">64</span>
-        <span class="label">Godzin<br>zegarowych</span>
-      </div>
+      <picture class="hero-tile hero-tile--trainer">
+        <source srcset="assets/szymon.avif" type="image/avif">
+        <source srcset="assets/szymon.webp" type="image/webp">
+        <img src="assets/szymon.jpg" alt="Szymon Kapturkiewicz, prowadzący szkolenie" width="900" height="900" decoding="async">
+      </picture>
+      <picture class="hero-tile hero-tile--venue">
+        <source srcset="assets/trainer-background-wide.avif" type="image/avif">
+        <source srcset="assets/trainer-background-wide.webp" type="image/webp">
+        <img src="assets/trainer-background-wide.jpg" alt="Panorama Łodzi z biurowcem Textilimpex, w którym odbywa się szkolenie" width="1825" height="862" decoding="async">
+      </picture>
+      <span class="hero-shape hero-shape--circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 8v10H8"/></svg>
+      </span>
+      <span class="hero-shape hero-shape--pill" aria-hidden="true">
+        <svg viewBox="0 0 56 32">
+          <path d="M13 16h15m0 0v-9h15M28 16v9h15"/>
+          <rect x="3" y="11" width="10" height="10" rx="2"/>
+          <rect x="43" y="2" width="10" height="10" rx="2"/>
+          <rect x="43" y="20" width="10" height="10" rx="2"/>
+        </svg>
+      </span>
+      <span class="hero-shape hero-shape--dot-a" aria-hidden="true"></span>
+      <span class="hero-shape hero-shape--dot-b" aria-hidden="true"></span>
+      <svg class="hero-shape hero-shape--spark-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+      <svg class="hero-shape hero-shape--spark-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
     </div>
-
   </div>
 </section>
 
@@ -673,39 +690,23 @@
         <div class="section-label">Informacje organizacyjne</div>
         <h2 class="section-title"><span class="accent">Terminy</span><br>i miejsce</h2>
         <div class="divider"></div>
-        <p class="schedule-intro">Sprawdź dostępne terminy szkolenia. Szczegółowy kalendarz I edycji jest już dostępny, a terminarz II edycji opublikujemy wkrótce.</p>
+        <p class="schedule-intro">Pierwszy i ostatni weekend spędzimy w Łodzi. Zajęcia w dwa środkowe weekendy odbędą się online na żywo.</p>
       </div>
     </div>
 
-    <div class="edition-tiles" aria-label="Dostępne edycje szkolenia">
-      <button class="edition-tile edition-featured edition-weekend" type="button" data-edition="weekend-1">
+    <div class="edition-tiles">
+      <button class="edition-tile edition-featured edition-weekend" type="button" data-edition="weekend-hybrid" aria-haspopup="dialog">
         <span class="edition-featured-label">Najbliższy termin</span>
         <span class="edition-tile-top">
           <span>
-            <span class="edition-eyebrow">I edycja</span>
-            <span class="edition-title">Weekendowa</span>
+            <span class="edition-eyebrow">Edycja weekendowa</span>
+            <span class="edition-title">Hybrydowa</span>
           </span>
           <span class="edition-pill">sob-nd</span>
         </span>
-        <span class="edition-tile-date"><strong>24.10.2026</strong><span>start szkolenia</span></span>
+        <span class="edition-tile-date"><strong><time datetime="2027-01-09">09.01.2027</time></strong><span>start szkolenia</span></span>
         <span class="edition-tile-action">Zobacz kalendarz</span>
       </button>
-
-      <article class="edition-tile edition-featured edition-weekend-2 edition-tile-static">
-        <span class="edition-featured-label">Kolejny termin</span>
-        <span class="edition-tile-top">
-          <span>
-            <span class="edition-eyebrow">II edycja</span>
-            <span class="edition-title">Weekendowa</span>
-          </span>
-          <span class="edition-pill">sob-nd</span>
-        </span>
-        <span class="edition-tile-date"><strong>19.12.2026</strong><span>start szkolenia</span></span>
-        <span class="edition-tile-status">
-          <span class="edition-tile-action edition-tile-action-pending">Kalendarz</span>
-          <span class="edition-tile-soon">Wkrótce terminarz</span>
-        </span>
-      </article>
     </div>
 
     <dialog class="schedule-dialog" id="schedule-dialog" aria-labelledby="schedule-dialog-title">
@@ -748,8 +749,8 @@
     <div class="info-grid">
       <div class="info-card">
         <div class="info-card-label">Najbliższy start</div>
-        <div class="info-card-value">24.10.2026</div>
-        <div class="info-card-sub">Dwie dostępne edycje weekendowe</div>
+        <div class="info-card-value"><time datetime="2027-01-09">09.01.2027</time></div>
+        <div class="info-card-sub">Rekrutacja do <time datetime="2027-01-08">08.01.2027</time></div>
       </div>
       <div class="info-card">
         <div class="info-card-label">Czas trwania</div>
@@ -758,13 +759,13 @@
       </div>
       <div class="info-card">
         <div class="info-card-label">Miejsce</div>
-        <div class="info-card-value">Łódź, stacjonarnie</div>
+        <div class="info-card-value">Zajęcia stacjonarne w Łodzi</div>
         <div class="info-card-sub">Textilimpex Sp. z o.o.<br>ul. Traugutta 25, 90-113 Łódź</div>
       </div>
       <div class="info-card">
         <div class="info-card-label">Forma</div>
-        <div class="info-card-value">Stacjonarnie lub hybrydowo</div>
-        <div class="info-card-sub">Praktyczne ćwiczenia, case studies, praca na własnych projektach</div>
+        <div class="info-card-value">Hybrydowo</div>
+        <div class="info-card-sub">4 dni stacjonarnie i 4 dni online na żywo</div>
       </div>
     </div>
 
@@ -879,7 +880,7 @@
 
       <details class="faq-item">
         <summary>Jakie są warunki ukończenia szkolenia?<span class="faq-toggle" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>W każdej edycji, również hybrydowej, należy uczestniczyć w minimum 80% zajęć, przystąpić do końcowej walidacji kompetencji i uzyskać pozytywny wynik zgodnie z określonymi kryteriami.</p></div>
+        <div class="faq-answer"><p>Aby ukończyć szkolenie, należy uczestniczyć w minimum 80% zajęć, przystąpić do końcowej walidacji kompetencji i uzyskać pozytywny wynik zgodnie z określonymi kryteriami.</p></div>
       </details>
 
       <details class="faq-item">

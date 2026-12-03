@@ -9,9 +9,8 @@ Publiczny adres strony: <https://eastmanenator.github.io/szkolenia-ai/>
 ## Najważniejsze informacje
 
 - szkolenie obejmuje 8 modułów i 64 godziny zegarowe,
-- zajęcia odbywają się stacjonarnie w Łodzi lub w formule hybrydowej,
-- dostępne są dwie edycje weekendowe ze startem 24 października i 19 grudnia 2026,
-- pełny terminarz II edycji zostanie opublikowany wkrótce,
+- hybrydowa edycja weekendowa trwa od 9 do 31 stycznia 2027 (rekrutacja do 8 stycznia),
+- zajęcia 9–10 i 30–31 stycznia odbywają się stacjonarnie w Łodzi, a 16–17 i 23–24 stycznia online na żywo,
 - cena bazowa wynosi 6 400 zł, a deklarowane dofinansowanie sięga 93%,
 - prowadzącym jest Szymon Kapturkiewicz,
 - rejestracja odbywa się przez formularz zewnętrzny.

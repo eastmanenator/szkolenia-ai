@@ -40,18 +40,18 @@ const initEmbeddedVersionRefresh = () => {
 };
 
 const scheduleEditions = {
-  'weekend-1': {
-    title: 'I edycja weekendowa',
-    subtitle: 'sobota-niedziela · stacjonarnie · Łódź',
+  'weekend-hybrid': {
+    title: 'Hybrydowa edycja weekendowa',
+    subtitle: 'sobota i niedziela · Łódź i online na żywo',
     color: '#6ebf36',
-    range: '24.10.2026-22.11.2026',
-    recruitment: '24.09.2026',
-    note: 'Edycja dla osób, które wolą realizować 64 godziny szkolenia w cyklu weekendowym.',
+    range: '9–31 stycznia 2027',
+    recruitment: '8 stycznia 2027',
+    note: 'Zajęcia stacjonarne odbędą się w siedzibie Textilimpex przy ul. Traugutta 25 w Łodzi. Zajęcia online odbędą się na żywo na platformie Zoom.',
     sessions: [
-      { no: 1, date: '24-25.10.2026', hours: '09:00-17:00', type: 'stacjonarnie', days: ['2026-10-24', '2026-10-25'] },
-      { no: 2, date: '07-08.11.2026', hours: '09:00-17:00', type: 'stacjonarnie', days: ['2026-11-07', '2026-11-08'] },
-      { no: 3, date: '14-15.11.2026', hours: '09:00-17:00', type: 'stacjonarnie', days: ['2026-11-14', '2026-11-15'] },
-      { no: 4, date: '21-22.11.2026', hours: '09:00-17:00', type: 'stacjonarnie', days: ['2026-11-21', '2026-11-22'] }
+      { no: 1, date: '9–10.01.2027', hours: '09:00–17:00', type: 'stacjonarnie', days: ['2027-01-09', '2027-01-10'] },
+      { no: 2, date: '16–17.01.2027', hours: '09:00–17:00', type: 'online', days: ['2027-01-16', '2027-01-17'] },
+      { no: 3, date: '23–24.01.2027', hours: '09:00–17:00', type: 'online', days: ['2027-01-23', '2027-01-24'] },
+      { no: 4, date: '30–31.01.2027', hours: '09:00–17:00', type: 'stacjonarnie', days: ['2027-01-30', '2027-01-31'] }
     ]
   }
 };
@@ -203,43 +203,6 @@ const initSchedule = () => {
   });
 };
 
-const initReveal = () => {
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
-
-  const revealTargets = document.querySelectorAll(
-    '.section-label, .section-title, .divider, .section-desc, .program-tag, ' +
-    '.fw-card, .benefit-card, .acc-item, .price-card, .subsidy-info, ' +
-    '.trainer-wrap, .edition-tile, ' +
-    '.info-card, .contact-card, .faq-contacts, .faq-person, .faq-item, .register-box'
-  );
-  const staggered = '.fw-card, .benefit-card, .acc-item, .price-card, .edition-tile, .info-card, .contact-card, .faq-person, .faq-item';
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-
-      const el = entry.target;
-      const delay = (parseFloat(el.style.getPropertyValue('--d')) || 0) * 1000;
-      observer.unobserve(el);
-      el.classList.add('visible');
-
-      setTimeout(() => {
-        el.classList.remove('reveal', 'visible');
-        el.style.removeProperty('--d');
-      }, 700 + delay);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  revealTargets.forEach(el => {
-    if (el.matches(staggered)) {
-      const idx = Array.from(el.parentElement.children).indexOf(el);
-      el.style.setProperty('--d', `${idx * 0.07}s`);
-    }
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-};
-
 const initCounters = () => {
   if (prefersReducedMotion) return;
 
@@ -261,56 +224,76 @@ const initCounters = () => {
   });
 };
 
-const initHeroScroll = () => {
+const initScrolling = () => {
+  const root = document.documentElement;
+  const nav = document.querySelector('nav');
+  const progressBar = document.querySelector('.scroll-progress');
+  const toTop = document.querySelector('.to-top');
   const hero = document.querySelector('.hero');
   const collage = hero?.querySelector('.hero-collage');
-  if (!collage) return;
-
-  const canAnimate = window.matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  const sectionSelector = '.forwhom, #co-zyskasz, #program, .pricing, .trainer-section, #informacje, #faq, #rejestracja';
+  const gridSelector = '.forwhom-grid, .benefits-grid, .accordion, .pricing-cards, .trainer-wrap, ' +
+    '.edition-tiles, .info-grid, .faq-list, .register-perks, .register > .container-xxl';
+  const cardSelector = ':scope > :is(.fw-card, .benefit-card, .acc-item, .price-card, .trainer-photo-wrap, ' +
+    '.edition-tile, .info-card, .faq-item, .register-perk, .register-box)';
+  const sections = Array.from(document.querySelectorAll(sectionSelector), section => ({
+    section,
+    grids: Array.from(section.querySelectorAll(gridSelector), grid => ({
+      grid,
+      cards: Array.from(grid.querySelectorAll(cardSelector)),
+    })),
+  }));
+  const canAnimate = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const desktop = window.matchMedia('(min-width: 961px)');
 
   const clamp = value => Math.min(Math.max(value, 0), 1);
   let ticking = false;
 
+  const readMotion = vh => {
+    const changes = [];
+    const addProgress = (element, name, progress) => {
+      const value = progress.toFixed(4);
+      if (element.style.getPropertyValue(name) !== value) changes.push([element, name, value]);
+    };
+
+    if (collage && desktop.matches && hero.getBoundingClientRect().bottom >= 0) {
+      const collageRect = collage.getBoundingClientRect();
+      const collageCenter = collageRect.top + collageRect.height / 2;
+      addProgress(collage, '--hero-k', clamp((vh * 0.5 - collageCenter) / (vh * 0.85)));
+    }
+
+    sections.forEach(({ section, grids }) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      if (top >= vh * 1.15 || bottom <= -vh * 0.15) return;
+
+      addProgress(section, '--section-scroll', clamp((vh * 0.9 - top) / (vh * 1.35)));
+      grids.forEach(({ grid, cards }) => {
+        const { top: gridTop, bottom: gridBottom, width } = grid.getBoundingClientRect();
+        if (!width || gridTop >= vh * 1.15 || gridBottom <= -vh * 0.15) return;
+
+        cards.forEach(card => {
+          // Pozycja układu jest niezależna od przesunięcia animowanej karty.
+          const cardTop = gridTop + card.offsetTop;
+          const columnDelay = card.offsetLeft / width * 0.18;
+          addProgress(card, '--card-scroll', clamp((vh * (0.97 - columnDelay) - cardTop) / (vh * 0.38)));
+        });
+      });
+    });
+    return changes;
+  };
+
   const update = () => {
     ticking = false;
-    if (!canAnimate.matches) return;
-    const vh = window.innerHeight;
-    if (hero.getBoundingClientRect().bottom < 0) return;
-
-    const collageRect = collage.getBoundingClientRect();
-    const collageCenter = collageRect.top + collageRect.height / 2;
-
-    collage.style.setProperty('--hero-k', clamp((vh * 0.5 - collageCenter) / (vh * 0.85)).toFixed(4));
-  };
-
-  const requestUpdate = () => {
-    if (ticking || !canAnimate.matches) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  };
-
-  document.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-  canAnimate.addEventListener('change', requestUpdate);
-  update();
-};
-
-const initScrollUi = () => {
-  const nav = document.querySelector('nav');
-  const progress = document.querySelector('.scroll-progress');
-  const toTop = document.querySelector('.to-top');
-  if (!nav || !progress || !toTop) return;
-
-  let ticking = false;
-
-  const update = () => {
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const vh = window.innerHeight;
+    const max = root.scrollHeight - vh;
+    const changes = canAnimate.matches ? readMotion(vh) : [];
 
-    nav.classList.toggle('scrolled', y > 24);
-    progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-    toTop.classList.toggle('show', y > 600);
-    ticking = false;
+    // Odczyty układu kończą się przed aktualizacją stylów.
+    nav?.classList.toggle('scrolled', y > 24);
+    if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? clamp(y / max) : 0})`;
+    toTop?.classList.toggle('show', y > 600);
+    changes.forEach(([element, name, value]) => element.style.setProperty(name, value));
   };
 
   const requestUpdate = () => {
@@ -320,16 +303,21 @@ const initScrollUi = () => {
   };
 
   document.addEventListener('scroll', requestUpdate, { passive: true });
+  document.querySelector('.faq-list')?.addEventListener('toggle', requestUpdate, true);
+  const accordion = document.querySelector('.accordion');
+  if (accordion && 'ResizeObserver' in window) {
+    new ResizeObserver(requestUpdate).observe(accordion);
+  }
   window.addEventListener('resize', requestUpdate);
+  canAnimate.addEventListener('change', requestUpdate);
   update();
 
-  toTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  toTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: canAnimate.matches ? 'smooth' : 'instant' });
   });
 };
 
-// Płynne przewijanie po kliknięciu lokalnych linków — własna animacja, aby
-// wszystkie CTA działały tak samo i dało się kontrolować ich prędkość.
+// Na telefonie natywna animacja kotwic oddaje sterowanie przy geście przewijania.
 const initAnchorScroll = () => {
   const links = document.querySelectorAll('a[href^="#"]');
   if (!links.length) return;
@@ -337,6 +325,7 @@ const initAnchorScroll = () => {
   const offset = 84; // odpowiada scroll-padding-top
   const slowdown = 1.2; // 20% wolniej
   const root = document.documentElement;
+  const nativeScroll = window.matchMedia('(max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce)');
   let animationFrame = 0;
   let previousInlineScrollBehavior = '';
 
@@ -358,6 +347,7 @@ const initAnchorScroll = () => {
 
   links.forEach(link => {
     link.addEventListener('click', event => {
+      if (nativeScroll.matches) return;
       const hash = link.getAttribute('href');
       const target = hash === '#' ? document.body : document.querySelector(hash);
       if (!target) return;
@@ -369,12 +359,6 @@ const initAnchorScroll = () => {
       const destY = hash === '#'
         ? 0
         : Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-
-      if (prefersReducedMotion) {
-        window.scrollTo({ top: destY, behavior: 'auto' });
-        endAnimation();
-        return;
-      }
 
       const startY = window.scrollY;
       const distance = destY - startY;
@@ -408,8 +392,6 @@ const initAnchorScroll = () => {
 initAccordion();
 initSchedule();
 initEmbeddedVersionRefresh();
-initReveal();
 initCounters();
-initHeroScroll();
-initScrollUi();
+initScrolling();
 initAnchorScroll();

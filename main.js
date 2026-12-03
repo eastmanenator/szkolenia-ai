@@ -1,5 +1,23 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const initLocalRegistration = () => {
+  const { hostname, port } = window.location;
+  if (!['localhost', '127.0.0.1'].includes(hostname) || port !== '4173') return;
+
+  const frame = document.querySelector('.registration-page-frame');
+  if (frame) {
+    frame.src = 'http://127.0.0.1:4174/?mode=embed';
+    frame.hidden = false;
+    document.querySelector('.registration-page-fallback').hidden = true;
+    return;
+  }
+
+  document.querySelectorAll('a[data-registration-link]').forEach(link => {
+    link.href = 'formularz.html';
+    link.removeAttribute('target');
+  });
+};
+
 const initEmbeddedVersionRefresh = () => {
   if (window.self === window.top) return;
 
@@ -46,7 +64,7 @@ const scheduleEditions = {
     color: '#6ebf36',
     range: '9–31 stycznia 2027',
     recruitment: '8 stycznia 2027',
-    note: 'Zajęcia stacjonarne odbędą się w siedzibie Textilimpex przy ul. Traugutta 25 w Łodzi. Zajęcia online odbędą się na żywo na platformie Zoom.',
+    note: 'Zajęcia stacjonarne odbędą się w biurowcu Textilimpex przy ul. Traugutta 25 w Łodzi. Zajęcia online odbędą się na żywo na platformie Zoom.',
     sessions: [
       { no: 1, date: '9–10.01.2027', hours: '09:00–17:00', type: 'stacjonarnie', days: ['2027-01-09', '2027-01-10'] },
       { no: 2, date: '16–17.01.2027', hours: '09:00–17:00', type: 'online', days: ['2027-01-16', '2027-01-17'] },
@@ -389,6 +407,7 @@ const initAnchorScroll = () => {
   });
 };
 
+initLocalRegistration();
 initAccordion();
 initSchedule();
 initEmbeddedVersionRefresh();

@@ -1,8 +1,9 @@
 # Akademia AI – Textilimpex
 
-Statyczny, jednostronicowy landing page szkolenia **Akademia AI** organizowanego
-przez Textilimpex. Strona przedstawia 64-godzinny program dla właścicieli firm,
-managerów i liderów oraz kieruje do zewnętrznego formularza zgłoszeniowego.
+Statyczny, jednostronicowy landing page szkolenia **Akademia AI**, którego
+zajęcia stacjonarne odbywają się w biurowcu Textilimpex. Strona przedstawia
+64-godzinny program dla właścicieli firm, managerów i liderów oraz kieruje
+do zewnętrznego formularza zgłoszeniowego.
 
 Publiczny adres strony: <https://eastmanenator.github.io/szkolenia-ai/>
 
@@ -26,6 +27,7 @@ pliku `package.json` ani etapu kompilacji aplikacji.
 ```text
 .
 ├── index.html                     # semantyczna struktura i treść strony
+├── formularz.html                 # podstrona z osadzonym formularzem w podglądzie
 ├── styles.css                     # cały wygląd i warianty responsywne
 ├── main.js                        # interakcje i dane szczegółowego harmonogramu
 ├── build.js                       # cache-busting zasobów przed wdrożeniem
@@ -73,7 +75,7 @@ Animacje są wyłączane lub upraszczane przy `prefers-reduced-motion`.
 | Kolory, layout, responsywność i animacje | `styles.css` | Korzystaj z istniejących zmiennych CSS i klas. |
 | Obrazy i ikony | `assets/` | Dla teł sekcji utrzymuj komplet AVIF/WebP/JPG. |
 | SEO i social preview | `<head>` w `index.html` | Canonical, Open Graph i Twitter wskazują publiczny adres GitHub Pages. |
-| Formularz zgłoszeniowy | `index.html` | Ten sam zewnętrzny URL występuje w kilku CTA. |
+| Formularz zgłoszeniowy | `index.html`, `main.js` | Linki z `data-registration-link` korzystają z lokalnego formularza podczas podglądu na porcie 4173. |
 
 Terminy mają dwa poziomy prezentacji: skrócone daty startu są zapisane w
 `index.html`, a potwierdzone pełne harmonogramy w `scheduleEditions` w `main.js`.
@@ -92,11 +94,26 @@ python3 -m http.server 4173
 Następnie otwórz <http://localhost:4173>. Ten sam sposób uruchomienia jest
 zapisany w `.claude/launch.json`.
 
+### Podgląd formularza
+
+Przyciski rejestracji otwierają podstronę `formularz.html` na tym samym porcie
+4173. Podstrona wyświetla formularz z
+[repozytorium InterSynergy](https://github.com/InterSynergy/akademia-ai-textilimpex-formularz),
+uruchomiony na porcie 4174 jako lokalna aplikacja. W katalogu formularza uruchom:
+
+```bash
+npm install
+VITE_LANDING_URL=http://127.0.0.1:4173 npm run dev -- --host 127.0.0.1 --port 4174 --strictPort
+```
+
+W opublikowanej wersji adres formularza jest określony bezpośrednio w
+`index.html`.
+
 ## Cache-busting
 
 `build.js` oblicza 10-znakowy skrót SHA-256 treści zasobu i dopisuje
 `?v=<hash>` do lokalnych odwołań do `styles.css`, `main.js` i plików z
-`assets/`. Przetwarza `index.html` oraz `styles.css`, obsługuje także `srcset`
+`assets/`. Przetwarza `index.html`, `formularz.html` oraz `styles.css`, obsługuje także `srcset`
 i `url(...)` oraz zastępuje wcześniej wygenerowany parametr wersji.
 
 Podczas wdrożenia skrypt zapisuje też identyfikator publikacji w metadanych

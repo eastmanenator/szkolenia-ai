@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 
 # Projekt jest publicznym landing page'em szkolenia Akademia AI – Textilimpex.
+# Podstrona formularz.html jest widokiem pomocniczym z dyrektywą noindex w HTML.
 # Jeśli zostanie dodana mapa witryny, dopisz tutaj dyrektywę Sitemap z pełnym adresem URL.

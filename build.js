@@ -23,11 +23,11 @@ const crypto = require('crypto');
 const ROOT = __dirname;
 
 // Pliki, w których przepisujemy odwołania do zasobów.
-const FILES_TO_PROCESS = ['index.html', 'styles.css'];
+const FILES_TO_PROCESS = ['index.html', 'formularz.html', 'styles.css'];
 
 // Identyfikator wdrożenia służy osadzonej stronie do wykrywania nowej wersji
 // bez konieczności zmieniania adresu src po stronie właściciela iframe.
-const sourceVersion = process.env.GITHUB_SHA || ['index.html', 'styles.css', 'main.js']
+const sourceVersion = process.env.GITHUB_SHA || [...FILES_TO_PROCESS, 'main.js']
   .map(file => fs.readFileSync(path.join(ROOT, file)))
   .reduce((hash, content) => hash.update(content), crypto.createHash('sha256'))
   .digest('hex');

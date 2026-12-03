@@ -2930,6 +2930,56 @@ button.edition-tile:focus-visible .edition-tile-action {
 .register-contact a { color: var(--orange); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
 .register-contact a:hover { text-decoration: underline; }
 
+.registration-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+
+.registration-page-header {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  border-bottom: 1px solid rgba(232,96,28,.2);
+}
+
+.registration-page-header .nav-inner {
+  min-height: 64px;
+  gap: 12px;
+}
+
+.registration-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.registration-page-back:hover { color: var(--orange2); border-color: var(--orange2); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .registration-page-back span { transition: translate .15s ease-out; }
+  .registration-page-back:hover span { translate: -3px 0; }
+}
+
+.registration-page-content { min-height: 0; overflow: auto; }
+.registration-page-fallback { padding-block: 48px; }
+.registration-page-fallback h1 { margin-bottom: 18px; }
+
+.registration-page-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.registration-page-frame[hidden] { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   .register .section-media img {
     scale: calc(1 + .055 * var(--section-scroll, 0));
